@@ -2,36 +2,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="css/styles.css"></head><body>
+<div id="sbar" class="ui"><label for="q"><b>Search a game</b></label><input id="q" type="search" placeholder="e.g. Portal 2, Stardew Valley" autocomplete="off"><div id="qres" role="listbox"></div><span id="qchip" hidden>Showing: <b id="qname"></b> <button id="qclear">Clear ✕</button></span></div>
 <header class="p0"><h1>What makes a game popular on Steam?</h1>
-<p class="lede">Twenty-seven thousand games, one question. We look at which characteristics tend to go with a large audience, and whether that holds across release years. Everything below is clickable.</p>
+<p class="lede">Twenty-seven thousand games, one question. We look at which characteristics tend to go with a large audience, and whether that holds across release years. Everything below is clickable, and you can search for any game in the bar above to follow it through every chart.</p>
 <p class="note">Data: Steam store listings with SteamSpy ownership estimates. Owners are estimated ranges, not exact sales. Findings are associations, not causes.</p></header>
 
-<section id="c1" class="p1"><div class="two"><div><h2>Every dot is a game</h2>
-<p>Steam lists games from big studios and from single developers. Each dot is one game: further right is a later release, higher up is a larger estimated audience. Vertical position is scattered slightly inside each ownership range so dots don’t stack.</p>
-<p>Pick a genre to light up its games, then click a dot for details. Genres overlap, so one game can light up under several.</p>
+<section id="c1" class="p1"><h2>Every dot is a game</h2>
+<p>Steam lists games from big studios and from single developers. Each dot is one game. Left to right is the year it was released; bottom to top is its estimated number of owners (how many people own the game). Dots are nudged up or down a little inside each owner range so they don’t stack on top of each other.</p>
+<p>Pick a genre to show only those games. Genres overlap, so one game can appear under several. Click any dot, or search in the bar at the top, to follow that game through the rest of the article.</p>
 <div class="ctl" id="gbtn" role="group" aria-label="Genre filter"></div>
-</div>
-<div><div style="position:relative"><canvas id="land" height="460" aria-label="Scatterplot of games by release date and estimated owners"></canvas><div id="pop" hidden></div></div><div class="note" id="landnote"></div></div></div></section>
+<div style="position:relative"><canvas id="land" aria-label="Scatterplot of games by release year and estimated owners"></canvas><div id="pop" hidden></div></div><div class="note" id="landnote"></div></section>
 
 <section id="c2" class="p2"><h2>What counts as popular?</h2>
-<p>There’s no official line, so you set one. Games whose estimated audience reaches it count as popular.</p>
+<p>Steam doesn’t publish how many copies each game has sold, so we use a stand-in: how many people <b>own</b> the game. In this article, a game is <b>popular</b> when its owners reach a line that you choose. That is our own definition, not Steam’s, so move the line and watch what changes.</p>
 <div class="two"><div><div class="big" id="cnt"></div><div class="ui" id="cnt2"></div>
-<p style="margin-top:1.4rem"><label class="ui" for="thr"><b>Line:</b> <span id="thrv"></span> owners</label><input id="thr" type="range" min="0" max="5" value="1"></p>
-<div class="ctl" id="mbtn" role="group" aria-label="Range rule"><button data-m="mid">Midpoint</button><button data-m="lo">Strict</button></div><p class="note" id="mnote"></p></div>
-<div><svg id="hist" role="img" aria-label="Number of games by estimated owner range"></svg></div></div></section>
+<p style="margin-top:1.4rem"><label class="ui" for="thr"><b>Popular line:</b> <span id="thrv"></span></label><input id="thr" type="range" min="0" max="5" value="1"></p>
+<p class="ui" style="margin:0 0 .3rem;font-size:.9rem"><b>How should we count a game whose owners are a range</b>, like 50,000 to 100,000?</p><div class="ctl mb" role="group" aria-label="Counting rule"><button data-m="mid">Midpoint</button><button data-m="lo">Strict</button><button data-m="yr">Per year on Steam</button></div><p class="note" id="mnote"></p>
+<div class="box" id="gline2" hidden></div></div>
+<div><svg id="hist" role="img" aria-label="Number of games by estimated owner range"></svg>
+<p class="note">Each bar is one owner range (the label is where the range starts). Taller bar = more games; heights use a square-root scale so small bars stay visible. Dark = counts as popular, light = does not.</p></div></div>
+<dl class="terms"><dt>Owners</dt><dd>Steam doesn’t share exact numbers. SteamSpy estimates how many accounts own each game and reports a range, like “50,000 to 100,000 owners”. Owning a game is not the same as playing it.</dd>
+<dt>Popular</dt><dd>A game whose estimated owners reach the line set by the slider.</dd>
+<dt>The percentage</dt><dd>The share of all 27,075 games that count as popular. 20% means about 1 game in 5.</dd>
+</dl></section>
 
 <section id="c3" class="p3"><h2>Which characteristics go with popularity?</h2>
-<p>For each characteristic we compare its popularity rate with the rate for all games. A dot to the right of zero means games with that characteristic are more often popular than average. Click any row for the numbers behind it.</p>
-<p class="note">Rate = popular games with the characteristic ÷ all games with it. Characteristics overlap, so rows are not additive. Tags come from each game’s top SteamSpy tags.</p>
-<div style="max-width:720px"><div class="ctl" id="gtab" role="group" aria-label="Characteristic group"></div><svg id="rank" role="img" aria-label="Popularity advantage by characteristic"></svg><p class="ui" id="det" style="margin:.6rem 0 0;font-size:.95rem"></p></div></section>
+<p>For each characteristic we compare its popularity rate with the rate for all games. A dot to the right of zero means games with that characteristic are more often popular than average. Hover a row for its definition and numbers; click it for more.</p>
+<p class="note">Rate = popular games with the characteristic ÷ all games with it. Characteristics overlap, so rows are not additive. Style and theme tags are each game’s top tags from SteamSpy.</p>
+<div class="two" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)"><div><div class="ctl" id="gtab" role="group" aria-label="Characteristic group"></div><svg id="rank" role="img" aria-label="Popularity advantage by characteristic"></svg><p class="ui" id="det" style="margin:.6rem 0 0;font-size:.95rem"></p><p class="ui" id="gline3" style="margin:.6rem 0 0;font-size:.95rem"></p></div><div class="box" id="defs" style="align-self:start"></div></div></section>
 
 <section id="c4" class="p4"><h2>Does it depend on release year?</h2>
-<p>Pick a characteristic and compare its popular share with all games released in the same period. Hover a year to see its numbers.</p>
-<div style="max-width:720px"><div class="ctl"><label class="ui">Characteristic <select id="csel"></select></label></div><svg id="coh"></svg><div class="box" id="cread"></div>
-<p class="note">The ownership snapshot date is not in the data, so older games likely had longer to collect owners. This compares release periods; it does not show how fast games gain owners. 2019 covers only part of the year.</p></div></section>
+<p>Each chart follows one characteristic across release periods. The green line is all games released in that period; the rose line is games with the characteristic you pick in that box. Press Replay, or hover a chart, to watch the lines draw again.</p>
+<div class="box" style="margin-bottom:1.2rem"><b>A fair warning about age.</b> Older games have had more years to collect owners, so they can look more popular just for being old. The data has no ownership history, so we can’t see how fast any game grew. Try “Per year on Steam”, which divides owners by years since release, and check whether the older groups still stand out.
+<div class="ctl mb" role="group" aria-label="Counting rule" style="margin-bottom:0"><button data-m="mid">Midpoint</button><button data-m="lo">Strict</button><button data-m="yr">Per year on Steam</button></div><p class="note" style="margin:.6rem 0 0">Owners come as ranges, for example 50,000 to 100,000. <b>Midpoint</b> counts the game at the middle of its range (75,000). <b>Strict</b> counts it at the bottom of its range (50,000). <b>Per year</b> takes the middle and divides it by the years since release. A game is popular when that number reaches the line you set in section 2.</p></div>
+<div class="g2" id="sm"></div><p class="ui" id="gline4" style="margin-top:1rem"></p>
+<p class="note">The ownership snapshot date is not in the data (the newest release is May 2019, shown as 2019*, a partial year). Charts compare release periods; they do not show how quickly games gain owners.</p></section>
 
 <section id="c5" class="p5"><h2>Which characteristics travel together?</h2>
-<p>Each circle is a tag; size shows how many games carry it. Lines link tags that share games, with the strongest overlaps (shared games relative to games with either tag) drawn heavier. Click a tag.</p>
+<p>Each circle is a tag; size shows how many games carry it. Lines link tags that share games, with the strongest overlaps (shared games relative to games with either tag) drawn heavier. “Associated” here means two tags often sit on the same games; it does not mean one causes the other. Click a tag.</p>
 <svg id="net" role="img" aria-label="Tag network"></svg><div class="ctl ui" style="align-items:center"><button id="nreset">Reset</button><span id="npanel"></span></div></section>
 
 <section id="c6" class="p6"><h2>What we can say</h2>
@@ -39,6 +47,6 @@
 <ul><li>Associations differ in size depending on the threshold, but the ordering of characteristics is stable: rankings at nearby thresholds correlate at 0.97 or higher (Spearman) up to about 300,000 owners, and weaken above that where few games qualify.</li>
 <li>Tags describing multiplayer and open, large-scale play sit at the top; tags tied to small-scale or niche content sit lower. Popular games are not a random draw of the catalog.</li>
 <li>The tag network shows characteristics cluster into recognizable combinations rather than standing alone.</li></ul>
-<h3>Limits</h3><ul><li>Owners are ranges and a single snapshot of unknown date.</li><li>Genres, categories and tags overlap, and tags are a game’s top few labels.</li><li>Steam is not the whole games industry.</li><li>Association is not causation, and the data holds no player-level behavior.</li><li>The tag file covers more games than the store file (29,022 vs 27,075), so we start from the store file and use no tag file rows without a match.</li></ul></section>
+<h3>Limits</h3><ul><li>Owners are ranges and a single snapshot of unknown date. The “per year” rule assumes the snapshot is about May 2019, the newest release in the data.</li><li>Genres, categories and tags overlap, and tags are a game’s top few labels.</li><li>Steam is not the whole games industry.</li><li>Association is not causation, and the data holds no player-level behavior.</li><li>The tag file covers more games than the store file (29,022 vs 27,075), so we start from the store file and use no tag file rows without a match.</li></ul></section>
 <div id="tip"></div>
 <script src="js/main.js" defer></script></body></html>
