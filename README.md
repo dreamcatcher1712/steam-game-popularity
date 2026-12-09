@@ -31,12 +31,6 @@ python analysis/prepare_data.py
 ```
 Note: `steamspy_tag_data.csv` is included for reference but the analysis uses the tags in `steam.csv` (`steamspy_tags`, each game's top tags).
 
-## Publish on GitHub Pages
-1. Create a GitHub repository and push this folder.
-2. Repository *Settings > Pages*.
-3. Source: *Deploy from a branch*, branch `main`, folder `/docs`. Save.
-4. After a minute the site is live at `https://<your-username>.github.io/<repo-name>/`.
-
 ## Where to change things
 - Colors and fonts: top of `docs/css/styles.css` (the `.p1` to `.p5` and `.p0` / `.p6` palette classes).
 - Article text: `docs/index.html`.
