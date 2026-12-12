@@ -32,7 +32,11 @@ python analysis/prepare_data.py
 Note: `steamspy_tag_data.csv` is included for reference but the analysis uses the tags in `steam.csv` (`steamspy_tags`, each game's top tags).
 
 ## Where to change things
-- Colors and/or fonts: top of `docs/css/styles.css` (the `.p1` to `.p5` and `.p0` / `.p6` palette classes).
-- Article text: `docs/index.html`.
-- Popularity thresholds: `T=[...]` (owners) and `TY=[...]` (owners per year) in `analysis/prepare_data.py`, then rebuild the data.
-- Game search uses every game’s name and data stored in `docs/data/data.json`.
+- **Colors:** the section palettes are the `.p1` to `.p5` (light) and `.p0` / `.p6` (dark) classes in `docs/css/styles.css`. Some colors are typed directly into the code rather than taken from the palette, so change these too:
+  - in `docs/css/styles.css`: the page background on `body`, the search bar (`#sbar`, `#q`, `#qres`) and the tooltip (`#tip`)
+  - in `docs/js/main.js`: the release-year color gradient (`YS`) and the legend dot colors in the release-year charts
+- **Fonts:** loaded from Google Fonts by the `<link>` in the `<head>` of `docs/index.html`, and used by name (`Source Serif 4`, `Bricolage Grotesque`) throughout `docs/css/styles.css`. To change a font, update both files.
+- **Article text:** `docs/index.html`. Each section's class (`p0` to `p6`) sets which palette it uses.
+- **Chart wording:** the explanations of the counting modes (`MN`) and the genre definitions (`DEF`) are in `docs/js/main.js`, not in `index.html`.
+- **Popularity thresholds:** `T=[...]` (owners) and `TY=[...]` (owners per year) in `analysis/prepare_data.py`. Rebuild the data, then update the matching labels `TL` and `TLY` in `docs/js/main.js` so the page shows the new numbers.
+- **Game search:** the code is under the `/* search */` comment in `docs/js/main.js`. It searches the game names in `docs/data/data.json`, so rebuild the data to change which games appear.
