@@ -22,21 +22,21 @@ const zl=()=>{const f=full();return(f.x1-f.x0)/(V.x1-V.x0)};
 const px=r=>ML+(r[0]-V.x0)/(V.x1-V.x0)*(W-ML-MR),py=(r,i)=>H-MB-(r[1]+jit(i)-V.y0)/(V.y1-V.y0)*(H-MB-MT);
 const inPlot=(x,y)=>x>=ML&&x<=W-MR&&y>=MT&&y<=H-MB;
 const short=new Intl.NumberFormat('en',{notation:'compact'}),MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
-const YS=[[31,111,139],[95,175,138],[242,165,65]],yc=y=>{const t=Math.min(1,Math.max(0,(y-2005)/14))*2,i=Math.min(1,Math.floor(t)),f=t-i,a=YS[i],b=YS[i+1];return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`};
+const YS=[[30,122,92],[238,146,84],[196,26,104]],yc=y=>{const t=Math.min(2,Math.max(0,y<2015?(y-2007)/8:1+(y-2015)/3.5)),i=Math.min(1,Math.floor(t)),f=t-i,a=YS[i],b=YS[i+1];return `rgb(${Math.round(a[0]+(b[0]-a[0])*f)},${Math.round(a[1]+(b[1]-a[1])*f)},${Math.round(a[2]+(b[2]-a[2])*f)})`};
 function draw(){const d=devicePixelRatio||1;W=cv.clientWidth;H=Math.round(Math.max(380,Math.min(640,W*.52)));cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
-const mut=csC('--mut'),z=zl();cx.font='12px sans-serif';cx.lineWidth=1;cx.strokeStyle=csC('--line');cx.fillStyle=mut;
+const mut=csC('--mut'),z=zl();cx.font='13px Barlow,sans-serif';cx.lineWidth=1;cx.strokeStyle=csC('--line');cx.fillStyle=mut;
 for(let b=0;b<=nb;b++){if(b<V.y0-1e-6||b>V.y1+1e-6)continue;const y=H-MB-(b-V.y0)/(V.y1-V.y0)*(H-MB-MT);cx.beginPath();cx.moveTo(ML,y);cx.lineTo(W-MR,y);cx.stroke();cx.textAlign='right';cx.fillText(short.format(b<nb?L.bins[b]:2e8),ML-8,y+4)}
 const span=(V.x1-V.x0)*12,step=[1,3,6,12,24,60].find(m=>m/span*(W-ML-MR)>=58)||60;
 for(let m=Math.ceil(V.x0*12/step)*step;m<=V.x1*12;m+=step){const x=ML+(m/12-V.x0)/(V.x1-V.x0)*(W-ML-MR),yr=Math.floor(m/12);cx.beginPath();cx.moveTo(x,MT);cx.lineTo(x,H-MB);cx.stroke();cx.textAlign='center';cx.fillText(step<12?MON[m%12]+' '+yr:yr,x,H-MB+16)}
-cx.textAlign='center';cx.font='600 13px sans-serif';cx.fillText('Release date',ML+(W-ML-MR)/2,H-8);cx.save();cx.translate(13,MT+(H-MB-MT)/2);cx.rotate(-Math.PI/2);cx.fillText('Estimated owners',0,0);cx.restore();
+cx.textAlign='center';cx.font='600 14px Barlow,sans-serif';cx.fillText('Release date',ML+(W-ML-MR)/2,H-8);cx.save();cx.translate(13,MT+(H-MB-MT)/2);cx.rotate(-Math.PI/2);cx.fillText('Estimated owners',0,0);cx.restore();
 cx.save();cx.beginPath();cx.rect(ML,MT,W-ML-MR,H-MB-MT);cx.clip();
-cx.globalAlpha=.85;let n=0,shown=0;const rad=Math.min(6,2.4*Math.pow(z,.3));
+cx.globalAlpha=.9;let n=0,shown=0;const rad=Math.min(6,2.4*Math.pow(z,.3));
 L.rows.forEach((r,i)=>{if(!vis(r))return;n++;const x=px(r),y=py(r,i);if(!inPlot(x,y))return;shown++;cx.fillStyle=yc(r[0]);cx.beginPath();cx.arc(x,y,rad,0,6.29);cx.fill()});cx.globalAlpha=1;
 if(game>=0&&vis(L.rows[game])){const r=L.rows[game];cx.fillStyle=csC('--hi');cx.strokeStyle=csC('--ink');cx.lineWidth=2;cx.beginPath();cx.arc(px(r),py(r,game),9,0,7);cx.fill();cx.stroke()}
 cx.restore();
 cv.style.touchAction=z>1.01?'none':'pan-y';cv.style.cursor=z>1.01?'grab':'pointer';
 const what=(gsel<0?'games':L.gl[gsel]+' games')+(ysel<0?'':' from '+ysel);
-$('#landnote').textContent=(z>1.01?`Zoomed ${z.toFixed(1)}×: ${F(shown)} of ${F(n)} ${what} in view.`:ysel<0?`${F(n)} ${what}, released ${V.x0} to 2019.`:`${F(n)} ${what}.`)+(game>=0&&!vis(L.rows[game])?` ${L.names[game]} is not in this selection, so it is not marked.`:'')+' Each dot is one game; its height within an owner range is spread out only to separate dots. Colour shows release year (dark = older, orange = newer).'}
+$('#landnote').textContent=(z>1.01?`Zoomed ${z.toFixed(1)}×: ${F(shown)} of ${F(n)} ${what} in view.`:ysel<0?`${F(n)} ${what}, released ${V.x0} to 2019.`:`${F(n)} ${what}.`)+(game>=0&&!vis(L.rows[game])?` ${L.names[game]} is not in this selection, so it is not marked.`:'')+' Each dot is one game; its height within an owner range is spread out only to separate dots. Colour shows release year (green = older, orange = around 2015, pink = newer).'}
 function near(e){const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=-1,bd=64;L.rows.forEach((r,i)=>{if(!vis(r))return;const x=px(r),y=py(r,i),d=(x-mx)**2+(y-my)**2;if(d<bd&&inPlot(x,y)){bd=d;best=i}});return best}
 /* zoom and pan */
 function setView(x0,y0,z){const f=full();z=Math.min(MAXZ,Math.max(1,z));const w=(f.x1-f.x0)/z,h=nb/z;x0=Math.min(f.x1-w,Math.max(f.x0,x0));y0=Math.min(nb-h,Math.max(0,y0));V={x0,x1:x0+w,y0,y1:y0+h};draw();showPop()}
@@ -56,7 +56,7 @@ cv.onpointerup=cv.onpointercancel=e=>pts.delete(e.pointerId);
 cv.onpointerleave=e=>{pts.delete(e.pointerId);hideTip();if(e.pointerType=='mouse'){active=false;cv.style.outline=''}};
 cv.onclick=e=>{if(moved>4)return;const[mx,my]=at(e);
 if(my>H-MB&&my<H-MB+26&&mx>=ML&&mx<=W-MR){const t=V.x0+(mx-ML)/(W-ML-MR)*(V.x1-V.x0),y=(V.x1-V.x0)>3?Math.round(t):Math.floor(t);if(ysel<0)pickYear(Math.min(2019,y));return}const i=near(e);if(i>=0&&!document.body.dataset.game)setGame(i)};
-$('#zin').onclick=()=>zoomAt(1.6,(ML+W-MR)/2,(MT+H-MB)/2);$('#zout').onclick=()=>zoomAt(1/1.6,(ML+W-MR)/2,(MT+H-MB)/2);$('#zreset').onclick=()=>{V=full();draw();showPop()};
+$('#zin').onclick=()=>zoomAt(1.6,(ML+W-MR)/2,(MT+H-MB)/2);$('#zout').onclick=()=>zoomAt(1/1.6,(ML+W-MR)/2,(MT+H-MB)/2);$('#zreset').onclick=()=>pickYear(-1);
 function showPop(){const p=$('#pop');if(game<0){p.hidden=true;return}const r=L.rows[game];if(!vis(r)||!inPlot(px(r),py(r,game))){p.hidden=true;return}const q=r[3]+r[4],x=Math.min(Math.max(px(r),110),W-110),y=py(r,game);
 p.innerHTML=`<b>${L.names[game]}</b><br>Released ${r[8]} · ${r[2]?'$'+r[2].toFixed(2):'Free'}<br>${L.gl.filter((g,k)=>r[5]>>k&1).join(', ')||'Other genre'}<br>${q?Math.round(100*r[3]/q)+'% positive ratings':'No ratings'}<br>Owners: ${F(L.bins[r[1]])} to ${F(BH[r[1]])}`;p.style.left=x+'px';p.style.top=y+'px';p.className=y<170?'b':'';p.hidden=false}
 const yr=$('#yr');let opts=[-1];
@@ -105,15 +105,15 @@ const DEF={'Action':'Fast, reflex-based play such as fighting, shooting or platf
 'Multiplayer':'Made to be played with other people.','Puzzle':'Solving problems or riddles.','VR':'Built for virtual-reality headsets.','Platformer':'Running and jumping across levels.','Nudity':'Contains nudity.','Sexual Content':'Contains sexual themes.','Visual Novel':'A story told mostly through text and images.','Violent':'Contains violence.','Anime':'Japanese animation art style.','Horror':'Designed to scare.','Point & Click':'Explore and solve puzzles by clicking.','Gore':'Graphic blood and injury.','Hidden Object':'Find items hidden in a scene.','FPS':'First-person shooter: you see through the character’s eyes.','Pixel Graphics':'Retro, blocky pixel-art look.',"Shoot 'Em Up":'Fly and shoot waves of enemies.','Open World':'A large world you can roam freely.','Survival':'Gather resources and stay alive.','Space':'Set in outer space.','Arcade':'Quick, score-chasing play like an arcade machine.','Female Protagonist':'The main character is female.','RPGMaker':'Made with the RPG Maker toolkit.','RTS':'Real-time strategy: command units live, no turns.'};
 let g3='Genre';const gt=$('#gtab');G3.forEach(([g])=>{const b=document.createElement('button');b.textContent=g;b.dataset.g=g;b.onclick=()=>{g3=g;draw3()};gt.append(b)});
 function draw3(){[...gt.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==g3));const s=$('#rank');s.innerHTML='';const o=orate(),rw=26,w=620;
-const all=D.chars.map(c=>rate(c)-o),mx=Math.max(.2,Math.ceil(Math.max(...all.map(Math.abs))*10)/10),xs=v=>w/2+v/mx*(w/2-170)+85;
+const all=D.chars.map(c=>rate(c)-o),mx=Math.max(.2,Math.ceil(Math.max(...all.map(Math.abs))*10)/10),xs=v=>390+v/mx*190;
 let rows=D.chars.filter(c=>c.g==g3).sort((a,b)=>rate(b)-rate(a));if(rows.length>12)rows=[...rows.slice(0,8),...rows.slice(-4)];
 const has=game>=0?new Set(L.rows[game][7]):null;
 el('line',{x1:xs(0),x2:xs(0),y1:0,y2:rows.length*rw+4,stroke:cs('--mut'),'stroke-dasharray':'3 3'},s);let y=6;
 rows.forEach(c=>{const d=rate(c)-o,mine=has&&has.has(D.chars.indexOf(c)),r=el('g',{class:'row',tabindex:0,role:'button','aria-label':c.n+' '+(d*100).toFixed(0)+' points'},s);
 el('rect',{class:'bg',x:0,y:y-4,width:w,height:rw},r);el('text',{x:0,y:y+11},r).textContent=(mine?'● ':'')+c.n;
-el('line',{x1:xs(0),x2:xs(d),y1:y+7,y2:y+7,stroke:cs('--line'),'stroke-width':2},r);
+el('line',{x1:175,x2:w,y1:y+7,y2:y+7,stroke:cs('--line'),'stroke-dasharray':'1 5'},r);
 if(mine)el('circle',{cx:xs(d),cy:y+7,r:12,fill:'none',stroke:cs('--hi'),'stroke-width':2.5},r);
-el('circle',{cx:xs(d),cy:y+7,r:sel==c.n?8:6,fill:d>=0?cs('--ac'):cs('--hi'),stroke:sel==c.n?cs('--ink'):'none','stroke-width':2},r);
+el('circle',{cx:xs(d),cy:y+7,r:sel==c.n?10:8,fill:d>=0?cs('--ac'):cs('--neg'),stroke:sel==c.n?cs('--ink'):'none','stroke-width':2},r);
 el('text',{x:xs(d)+(d>=0?11:-11),y:y+11,'text-anchor':d>=0?'start':'end',class:'m'},r).textContent=(d>0?'+':'')+(d*100).toFixed(0);
 const f=()=>{sel=c.n;detail(c);draw3();if(c.g in S4){S4[c.g]=c.n;drawP(c.g,true)}};r.onclick=f;r.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}};
 r.onmousemove=e=>showTip(e,`${c.n}: ${DEF[c.n]||''} ${(rate(c)*100).toFixed(1)}% popular (${F(pc(c))} of ${F(c.N)} games). All games: ${(o*100).toFixed(1)}%.`);r.onmouseleave=hideTip;y+=rw});
@@ -135,9 +135,9 @@ CY.forEach((l,i)=>el('text',{x:X(i),y:h-14,'text-anchor':'middle',class:'m'},s).
 if(game>=0){const ci=cohI();el('line',{x1:X(ci),x2:X(ci),y1:16,y2:h-34,stroke:cs('--ink'),'stroke-dasharray':'4 3','stroke-width':2},s);el('text',{x:X(ci),y:12,'text-anchor':ci>=6?'end':'middle','font-weight':700,fill:cs('--ink')},s).textContent='this game'}
 const ln=(R,col,dl)=>{const p=R.map((v,i)=>v==null?null:[X(i),Y(v)]).filter(Boolean),pl=el('polyline',{points:p.join(' '),fill:'none',stroke:col,'stroke-width':3,pathLength:1,'stroke-linejoin':'round'},s),ds=p.map(q=>el('circle',{cx:q[0],cy:q[1],r:4,fill:col},s));
 if(anim){pl.style.strokeDasharray=1;pl.style.strokeDashoffset=1;ds.forEach(c=>c.style.opacity=0);pl.getBoundingClientRect();pl.style.transition=`stroke-dashoffset 1.6s ease ${dl}s`;pl.style.strokeDashoffset=0;ds.forEach((c,i)=>{c.style.transition=`opacity .3s ${dl+i*.2}s`;c.style.opacity=1})}};
-ln(oR,'#6B8F76',0);ln(cR,'#D9667D',.4);
+ln(oR,'#00806E',0);ln(cR,'#C2285A',.4);
 ch.forEach((r,i)=>{const b=el('rect',{x:X(i)-16,y:0,width:32,height:h-34,fill:'transparent'},s);b.onmousemove=e=>showTip(e,`${CY[i]}: ${(oR[i]*100).toFixed(1)}% of ${F(r[0])} games are popular. ${cc.n}: `+(cc.coh[mode][i][0]?`${(cR[i]*100).toFixed(1)}% of ${F(cc.coh[mode][i][0])}`:'no games'));b.onmouseleave=hideTip});
-PN[g].lg.innerHTML=`<span style="color:#6B8F76">●</span> all games released then &nbsp; <span style="color:#D9667D">●</span> ${cc.n}`+(game>=0?' &nbsp; ┆ dashed line = this game':'');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.onmouseenter=()=>{if(Date.now()-last[g]>2400)drawP(g,true)}}
+PN[g].lg.innerHTML=`<span style="color:#00806E">●</span> all games released then &nbsp; <span style="color:#C2285A">●</span> ${cc.n}`+(game>=0?' &nbsp; ┆ dashed line = this game':'');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.onmouseenter=()=>{if(Date.now()-last[g]>2400)drawP(g,true)}}
 function draw4(anim){GR4.forEach(g=>drawP(g,!!anim));const e=$('#gline4');if(game<0){e.innerHTML='';return}const r=L.rows[game],ci=cohI(),row=D.cohall[mode][ci];
 e.innerHTML=`<b>${L.names[game]}</b> came out in ${r[8]}, so it sits in the ${CY[ci]} group (dashed line): ${F(row[0])} games, ${(row[ti+1]/row[0]*100).toFixed(1)}% of them popular under the current rule.`}
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){draw4(true);o.disconnect()}},{threshold:.25}).observe($('#sm'));
@@ -149,15 +149,16 @@ E.forEach(([p,q,c,j])=>{const a=pos[idx[p]],b=pos[idx[q]];let dx=b.x-a.x,dy=b.y-
 pos.forEach(a=>{a.vx+=(450-a.x)*.004;a.vy+=(230-a.y)*.004;a.x=Math.min(860,Math.max(40,a.x+a.vx*.5));a.y=Math.min(440,Math.max(30,a.y+a.vy*.5));a.vx*=.6;a.vy*=.6})}
 const ns=$('#net');let nsel=null;const mxN=Math.max(...N.nodes.map(n=>n[1])),mxJ=E[0][3];
 function drawNet(){ns.innerHTML='';ns.setAttribute('viewBox','0 0 900 470');const nb=new Set();if(nsel)E.forEach(([p,q])=>{if(p==nsel)nb.add(q);if(q==nsel)nb.add(p)});
-E.forEach(([p,q,c,j])=>{const a=pos[idx[p]],b=pos[idx[q]],on=!nsel||p==nsel||q==nsel;el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:on&&nsel?cs('--ac'):cs('--line'),'stroke-width':.5+j/mxJ*5,opacity:on?.9:.12},ns)});
+E.forEach(([p,q,c,j])=>{const a=pos[idx[p]],b=pos[idx[q]],on=!nsel||p==nsel||q==nsel;el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:on&&nsel?cs('--ac'):cs('--dot'),'stroke-width':.5+j/mxJ*5,opacity:on?.9:.12},ns)});
 N.nodes.forEach(([t,c],i)=>{const on=!nsel||t==nsel||nb.has(t),g=el('g',{tabindex:0,role:'button','aria-label':t,style:'cursor:pointer',opacity:on?1:.25},ns),r=5+Math.sqrt(c/mxN)*18;
-el('circle',{cx:pos[i].x,cy:pos[i].y,r,fill:t==nsel?cs('--hi'):nb.has(t)?cs('--ac'):cs('--dot'),opacity:.85},g);el('text',{x:pos[i].x,y:pos[i].y-r-3,'text-anchor':'middle'},g).textContent=t;
+el('circle',{cx:pos[i].x,cy:pos[i].y,r,fill:t==nsel?cs('--hi'):nb.has(t)?cs('--ac'):cs('--neg'),opacity:.85},g);el('text',{x:pos[i].x,y:pos[i].y-r-3,'text-anchor':'middle'},g).textContent=t;
 if(game>=0&&(L.rows[game][6]>>i&1))el('circle',{cx:pos[i].x,cy:pos[i].y,r:r+5,fill:'none',stroke:cs('--hi'),'stroke-width':3},g);const f=()=>{nsel=t;drawNet();netCap()};g.onclick=f;g.onkeydown=e=>{if(e.key=='Enter'){f()}};g.onmousemove=e=>showTip(e,`${t}: ${F(c)} games`);g.onmouseleave=hideTip})}
 function netCap(){const p=$('#npanel');if(nsel){const t=nsel,own=N.nodes[idx[t]][1],ps=N.edges.filter(e=>e[0]==t||e[1]==t).map(e=>[e[0]==t?e[1]:e[0],e[2]]).sort((a,b)=>b[1]-a[1]).slice(0,4);p.innerHTML=`<b>${t}</b> is a tag on ${F(own)} games. Most associated tags (ranked by games carrying both): ${ps.map(x=>`${x[0]} (${F(x[1])})`).join(', ')}.`}
 else if(game>=0){const r=L.rows[game],ts=N.nodes.filter((n,i)=>r[6]>>i&1).map(n=>n[0]);p.innerHTML=`<b>${L.names[game]}</b> carries ${ts.length?'these tags (ringed): '+ts.join(', '):'none of the tags shown here'}. Click a tag to see its associated tags.`}
 else p.textContent='Click a tag to see which other tags are associated with it.'}
 $('#nreset').onclick=()=>{nsel=null;drawNet();netCap()};drawNet();netCap();
 upd2();
+document.fonts.ready.then(()=>draw());
 (()=>{const a=D.chars.filter(c=>c.N>=150).map(c=>[c.n,rate(c)-orate()]).sort((x,y)=>y[1]-x[1]);const o=D.overall.mid[1]/D.N;
 ($('#concl')||{}).textContent=`At the default threshold (an estimated 75,000 or more owners, counting each owner range at its midpoint), ${(o*100).toFixed(0)}% of games count as popular. The largest advantages belong to ${a.slice(0,3).map(x=>x[0]).join(', ')}; the largest shortfalls to ${a.slice(-3).map(x=>x[0]).join(', ')}. Move the slider in section 2 to see how much that depends on how popularity is defined.`})();
 
