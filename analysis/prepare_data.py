@@ -45,7 +45,7 @@ print('wrote docs/data/data.json')
 # landscape
 bins=sorted(lo.unique());gl=['Action','Adventure','Casual','Indie','RPG','Simulation','Strategy','Sports']
 mask=sum(has(G,g).astype(int)*(1<<i) for i,g in enumerate(gl))
-rows=[[round(a,2),bins.index(b),round(p,2),int(q),int(r),int(m_)] for a,b,p,q,r,m_ in zip(s.yr,lo,s.price,s.positive_ratings,s.negative_ratings,mask)]
+rows=[[round(a,4),bins.index(b),round(p,2),int(q),int(r),int(m_)] for a,b,p,q,r,m_ in zip(s.yr,lo,s.price,s.positive_ratings,s.negative_ratings,mask)]
 out['land']=dict(rows=rows,names=s.name.tolist(),bins=bins,gl=gl)
 # network
 nt=top[:0]+list(vc.index[:34]);nt=[t for t in nt if t!='Singleplayer'][:30]
@@ -61,6 +61,7 @@ out['net']=dict(nodes=[[t,int(ms[t].sum())] for t in nt],edges=ed,ex=ex)
 Mat=np.column_stack([m.values for g,m in chars.values()]);gcl=[np.nonzero(r)[0].tolist() for r in Mat]
 gt=sum(ms[t].values.astype(np.int64)<<i for i,t in enumerate(nt))
 for r,x,y in zip(out['land']['rows'],gt,gcl):r+=[int(x),y]
+for r,v in zip(out['land']['rows'],pd.to_datetime(s.release_date).dt.year):r.append(int(v))  # exact release year
 bi={b:i for i,b in enumerate(bins)};bidx=lo.map(bi)
 out['hy']=[[int(((bidx==j)&(V['yr']>=t)).sum()) for j in range(len(bins))] for t in TY]
 json.dump(out,open(ROOT/'docs'/'data'/'data.json','w'),separators=(",",":"),default=int)

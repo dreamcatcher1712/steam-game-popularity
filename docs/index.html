@@ -5,12 +5,18 @@
 <div id="sbar" class="ui"><label for="q"><b>Search a game</b></label><input id="q" type="search" placeholder="e.g. Portal 2, Stardew Valley" autocomplete="off"><div id="qres" role="listbox"></div><span id="qchip" hidden>Showing: <b id="qname"></b> <button id="qclear">Clear ✕</button></span></div>
 <header class="p0"><h1>What makes a game popular on Steam?</h1>
 <p class="lede">Twenty-seven thousand games, one question. We look at which characteristics tend to go with a large audience, and whether that holds across release years. Everything below is clickable, and you can search for any game in the bar above to follow it through every chart.</p>
-<p class="note">Data: Steam store listings with SteamSpy ownership estimates. Owners are estimated ranges, not exact sales. Findings are associations, not causes.</p></header>
+<p class="note">Data: <a href="https://www.kaggle.com/datasets/nikdavis/steam-store-games" target="_blank" rel="noopener" style="color:inherit">Steam store listings with SteamSpy ownership estimates</a>. Owners are estimated ranges, not exact sales. Findings are associations, not causes.</p>
+<p class="ui" style="margin:0"><a href="https://github.com/dreamcatcher1712" target="_blank" rel="noopener" style="color:inherit">Ayushi Gupta</a>, <a href="https://github.com/khpark9" target="_blank" rel="noopener" style="color:inherit">Karis Park</a>, <a href="https://github.com/elise5674" target="_blank" rel="noopener" style="color:inherit">Elise Huhn</a></p>
+<p class="ui" style="margin:1rem 0 0"><a href="stardew-valley.html" style="color:inherit;font-weight:700">About Stardew Valley: one game’s story through the charts</a></p></header>
 
 <section id="c1" class="p1"><h2>Every dot is a game</h2>
 <p>Steam lists games from big studios and from single developers. Each dot is one game. Left to right is the year it was released; bottom to top is its estimated number of owners (how many people own the game). Dots are nudged up or down a little inside each owner range so they don’t stack on top of each other.</p>
 <p>Pick a genre to show only those games. Genres overlap, so one game can appear under several. Click any dot, or search in the bar at the top, to follow that game through the rest of the article.</p>
 <div class="ctl" id="gbtn" role="group" aria-label="Genre filter"></div>
+<p class="ui" style="margin:0;max-width:560px"><label for="yr"><b>Release year:</b> <span id="yrv">All years</span></label><input id="yr" type="range" min="0" value="0"></p>
+<p class="note" style="margin:0 0 .6rem">Slide to see one year’s games, or click a year under the chart. Far left shows all years.</p>
+<p class="ui" style="font-size:.9rem"><b>To zoom:</b> pinch on the trackpad, or click the chart and then scroll. Drag to move around.</p>
+<div class="ctl" role="group" aria-label="Zoom"><button id="zin">Zoom in +</button><button id="zout">Zoom out −</button><button id="zreset">Reset view</button></div>
 <div style="position:relative"><canvas id="land" aria-label="Scatterplot of games by release year and estimated owners"></canvas><div id="pop" hidden></div></div><div class="note" id="landnote"></div></section>
 
 <section id="c2" class="p2"><h2>What counts as popular?</h2>
@@ -20,7 +26,7 @@
 <p class="ui" style="margin:0 0 .3rem;font-size:.9rem"><b>How should we count a game whose owners are a range</b>, like 50,000 to 100,000?</p><div class="ctl mb" role="group" aria-label="Counting rule"><button data-m="mid">Midpoint</button><button data-m="lo">Strict</button><button data-m="yr">Per year on Steam</button></div><p class="note" id="mnote"></p>
 <div class="box" id="gline2" hidden></div></div>
 <div><svg id="hist" role="img" aria-label="Number of games by estimated owner range"></svg>
-<p class="note">Each bar is one owner range (the label is where the range starts). Taller bar = more games; heights use a square-root scale so small bars stay visible. Dark = counts as popular, light = does not.</p></div></div>
+<p class="note">Each bar is one owner range (the label is where the range starts). The number on each bar is how many games are in that range. Taller bar = more games; heights use a square-root scale so small bars stay visible. Dark = counts as popular, light = does not.</p></div></div>
 <dl class="terms"><dt>Owners</dt><dd>Steam doesn’t share exact numbers. SteamSpy estimates how many accounts own each game and reports a range, like “50,000 to 100,000 owners”. Owning a game is not the same as playing it.</dd>
 <dt>Popular</dt><dd>A game whose estimated owners reach the line set by the slider.</dd>
 <dt>The percentage</dt><dd>The share of all 27,075 games that count as popular. 20% means about 1 game in 5.</dd>
