@@ -32,7 +32,7 @@ python analysis/prepare_data.py
 Note: `steamspy_tag_data.csv` is included for reference but the analysis uses the tags in `steam.csv` (`steamspy_tags`, each game's top tags).
 
 ## Where to change things
-- Colors and fonts: top of `docs/css/styles.css` (the `.p1` to `.p5` and `.p0` / `.p6` palette classes).
+- Colors and/or fonts: top of `docs/css/styles.css` (the `.p1` to `.p5` and `.p0` / `.p6` palette classes).
 - Article text: `docs/index.html`.
 - Popularity thresholds: `T=[...]` (owners) and `TY=[...]` (owners per year) in `analysis/prepare_data.py`, then rebuild the data.
 - Game search uses every game’s name and data stored in `docs/data/data.json`.
